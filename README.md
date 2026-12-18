@@ -1,4 +1,4 @@
-What Americans owe on mortgages, cars, credit cards and student loans, every quarter since 2003. The share of car loan balances 90 days or more late, 5.7%, is the highest on record. US household debt reached $19.1 trillion in the third quarter of 2026, from the New York Fed's Household Debt and Credit Report.
+A record 5.7% of US car loan balances are 90 days or more late, the highest since the series began in 2003, and US household debt reached $19.1 trillion in the third quarter of 2026. What Americans owe on mortgages, cars, credit cards and student loans, every quarter since 2003, from the New York Fed's Household Debt and Credit Report.
 
 Updated quarterly when the New York Fed publishes a new report (see Upkeep).
 

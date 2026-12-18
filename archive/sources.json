@@ -1,0 +1,19 @@
+{
+  "retrieved": "2026-12-18",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "report": "2026Q3",
+  "files": [
+    {
+      "name": "hhd.xlsx",
+      "url": "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q3.xlsx",
+      "bytes": 968678,
+      "sha256": "f6370608a1e0dcf5e2781afc812fa789ac4d55cae6036361bbf42d41976b72a3"
+    },
+    {
+      "name": "terms-of-use.html",
+      "url": "https://www.newyorkfed.org/privacy/termsofuse",
+      "bytes": 144023,
+      "sha256": "08b18417b7ea6dd4206344d6fe6091c3a0e3c6be8b23f4c67d1c885d3a133f10"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "name": "us-household-debt",
+  "title": "US household debt",
+  "description": "What Americans owe on mortgages, cars, credit cards and student loans, every quarter since 2003. The share of car loan balances 90 days or more late, 5.7%, is the highest on record.",
+  "licenses": [
+    {
+      "name": "NY Fed Terms of Use",
+      "title": "Federal Reserve Bank of New York Terms of Use: a non-exclusive licence to use, copy, distribute and modify the content for personal or business purposes, with attribution, passing on the same terms. © 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org.",
+      "path": "https://www.newyorkfed.org/privacy/termsofuse"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Reserve Bank of New York, Quarterly Report on Household Debt and Credit, 2026 Q3 (data workbook; New York Fed Consumer Credit Panel / Equifax)",
+      "path": "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q3.xlsx"
+    },
+    {
+      "title": "New York Fed Household Debt and Credit Report (landing page)",
+      "path": "https://www.newyorkfed.org/microeconomics/hhdc"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 130,
+    "gate": {
+      "minRows": 95,
+      "key": "quarter",
+      "dateField": "date"
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/debt-by-type.csv",
+      "name": "debt-by-type",
+      "title": "US household debt balances by loan type, quarterly (trillions of dollars)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "quarter"
+        ],
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Calendar quarter, e.g. 2026-Q3 (the workbook writes 26:Q3)."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the quarter, for plotting."
+          },
+          {
+            "name": "mortgage",
+            "type": "number",
+            "description": "Mortgages: total outstanding balance at the end of the quarter.",
+            "unit": "trillions of US dollars",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "home_equity_revolving",
+            "type": "number",
+            "description": "Home equity lines of credit (revolving): total outstanding balance at the end of the quarter.",
+            "unit": "trillions of US dollars",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "auto_loan",
+            "type": "number",
+            "description": "Auto loans: total outstanding balance at the end of the quarter.",
+            "unit": "trillions of US dollars",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "credit_card",
+            "type": "number",
+            "description": "Credit cards: total outstanding balance at the end of the quarter.",
+            "unit": "trillions of US dollars",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "student_loan",
+            "type": "number",
+            "description": "Student loans: total outstanding balance at the end of the quarter.",
+            "unit": "trillions of US dollars",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "other",
+            "type": "number",
+            "description": "Other consumer loans (retail cards and other consumer loans): total outstanding balance at the end of the quarter.",
+            "unit": "trillions of US dollars",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "Total household debt: the sum of the six types.",
+            "unit": "trillions of US dollars",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/delinquency-90-plus-by-type.csv",
+      "name": "delinquency-90-plus-by-type",
+      "title": "Share of each loan type's balance that is 90 or more days delinquent, quarterly",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "quarter"
+        ],
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Calendar quarter, e.g. 2026-Q3 (the workbook writes 26:Q3)."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the quarter, for plotting."
+          },
+          {
+            "name": "mortgage",
+            "type": "number",
+            "description": "Mortgages: percent of balance 90 or more days delinquent (including severely derogatory).",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "home_equity_revolving",
+            "type": "number",
+            "description": "Home equity lines of credit (revolving): percent of balance 90 or more days delinquent (including severely derogatory).",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "auto_loan",
+            "type": "number",
+            "description": "Auto loans: percent of balance 90 or more days delinquent (including severely derogatory).",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "credit_card",
+            "type": "number",
+            "description": "Credit cards: percent of balance 90 or more days delinquent (including severely derogatory).",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "student_loan",
+            "type": "number",
+            "description": "Student loans: percent of balance 90 or more days delinquent (including severely derogatory).",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "other",
+            "type": "number",
+            "description": "Other consumer loans (retail cards and other consumer loans): percent of balance 90 or more days delinquent (including severely derogatory).",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "all",
+            "type": "number",
+            "description": "All household debt: percent of balance 90 or more days delinquent.",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/debt-by-delinquency-status.csv",
+      "name": "debt-by-delinquency-status",
+      "title": "All household debt by delinquency status, quarterly (percent of balance)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "quarter"
+        ],
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Calendar quarter, e.g. 2026-Q3 (the workbook writes 26:Q3)."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the quarter, for plotting."
+          },
+          {
+            "name": "current",
+            "type": "number",
+            "description": "Percent of balance current.",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "days_30_late",
+            "type": "number",
+            "description": "Percent of balance 30 to 59 days late.",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "days_60_late",
+            "type": "number",
+            "description": "Percent of balance 60 to 89 days late.",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "days_90_late",
+            "type": "number",
+            "description": "Percent of balance 90 to 119 days late.",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "days_120_plus_late",
+            "type": "number",
+            "description": "Percent of balance 120 or more days late.",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "severely_derogatory",
+            "type": "number",
+            "description": "Percent of balance severely derogatory (any of: repossession, charge-off to bad debt, or foreclosure, plus delinquency).",
+            "unit": "percent",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "serious-delinquency",
+      "title": "Auto loan delinquency is the highest on record (since 2003), and credit cards are close to their 2010 peak",
+      "description": "Percent of balance 90 or more days delinquent, by loan type, quarterly. Missed federal student loan payments went unreported from 2020 until 2025.",
+      "resources": [
+        "delinquency-90-plus-by-type"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "fold": [
+              "credit_card",
+              "student_loan",
+              "auto_loan",
+              "mortgage"
+            ],
+            "as": [
+              "type",
+              "pct"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.pct)",
+            "as": "Percent"
+          },
+          {
+            "calculate": "{'credit_card':'Credit cards','student_loan':'Student loans','auto_loan':'Auto loans','mortgage':'Mortgages'}[datum.type]",
+            "as": "Loan type"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "Percent",
+            "type": "quantitative",
+            "title": "Percent of balance 90+ days late"
+          },
+          "color": {
+            "field": "Loan type",
+            "type": "nominal",
+            "sort": [
+              "Credit cards",
+              "Student loans",
+              "Auto loans",
+              "Mortgages"
+            ],
+            "scale": {
+              "range": [
+                "#c0392b",
+                "#8e6bbf",
+                "#2e86c1",
+                "#7f8c8d"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "quarter",
+              "title": "Quarter"
+            },
+            {
+              "field": "Loan type"
+            },
+            {
+              "field": "Percent",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "keywords": [
+    "us household debt",
+    "credit card debt",
+    "student loan debt",
+    "auto loan delinquency",
+    "mortgage debt",
+    "consumer credit",
+    "new york fed household debt and credit report"
+  ]
+}
